@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#131024" />
-  <title>Piggy Bank Together</title>
+  <title>Celenganku & Piggy Bank</title>
   <style>
     :root {
       --bg-main: #110e20;
@@ -45,7 +45,7 @@
       padding: 18px 16px 24px;
     }
 
-    /* Top Header - Simetris Tengah */
+    /* Top Header */
     .top-bar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -58,6 +58,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      gap: 6px;
     }
 
     .top-right {
@@ -77,6 +78,25 @@
       letter-spacing: 0.2px;
       color: var(--text-main);
       white-space: nowrap;
+    }
+
+    .mode-switch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(139, 110, 255, 0.16);
+      border: 1px solid rgba(154, 132, 255, 0.35);
+      color: #e4dcff;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mode-switch-pill:active {
+      transform: scale(0.96);
     }
 
     .coin-pill {
@@ -426,6 +446,325 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* --- SOLO CELENGANKU UI --- */
+    .solo-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 14px;
+    }
+
+    .solo-subtab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 6px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .solo-subtab-btn.active {
+      color: var(--text-main);
+    }
+
+    .solo-subtab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: -1px;
+      height: 3px;
+      border-radius: 999px;
+      background: #c4b5fd;
+    }
+
+    .solo-goal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .solo-goal-card:active {
+      transform: scale(0.99);
+    }
+
+    .solo-goal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .solo-goal-photo-wrap {
+      width: 100%;
+      height: 195px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(17, 14, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .solo-goal-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .solo-photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .solo-goal-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .solo-goal-target {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .solo-goal-plan {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ring-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ring-badge::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #1b1633;
+    }
+
+    .ring-badge span {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .solo-goal-footer {
+      padding-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e4dcff;
+    }
+
+    .solo-detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .solo-detail-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .solo-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .solo-info-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .solo-balance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .solo-balance-grid::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 14px;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .solo-photo-picker-box {
+      width: 100%;
+      height: 175px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(154, 132, 255, 0.45);
+      background: rgba(17, 14, 34, 0.78);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .solo-photo-picker-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .solo-photo-overlay-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(17, 14, 34, 0.85);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .freq-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .freq-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .freq-tab-btn.active {
+      background: #c4b5fd;
+      color: #16112b;
+    }
+
+    .nominal-cal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .nominal-cal-row input {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .cal-check-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      background: rgba(139, 110, 255, 0.24);
+      color: #ede9fe;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+
+    .cal-check-btn:active {
+      transform: scale(0.94);
+    }
+
+    .quick-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-chip-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .source-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 9px;
+      text-align: left;
     }
 
     /* --- SHOP BORDERS & BANNERS --- */
@@ -1039,6 +1378,8 @@
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
       animation: slideUp 0.22s ease;
     }
 
@@ -1074,149 +1415,270 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Top Header (Simetris Tengah) -->
+    <!-- Top Header -->
     <div class="top-bar">
       <div class="top-left">
-        <button type="button" class="icon-btn" onclick="openTargetModal()" title="Atur Target">⚙</button>
+        <button type="button" class="mode-switch-pill" id="modeSwitchBtn" onclick="toggleAppMode()" title="Ganti Mode Solo / Bersama">
+          <span id="modeIcon">👤</span>
+          <span id="modeText">Solo</span>
+        </button>
       </div>
-      <div class="month-pill" id="monthLabel">November 2026</div>
+      <div class="month-pill" id="monthLabel">Desember 2026</div>
       <div class="top-right">
         <div class="coin-pill" title="Koin dari setoran tabungan">🟡 <span id="koinDisplay">0</span></div>
-        <button type="button" class="icon-btn" onclick="copyShareLink()" title="Bagikan Link">🔗</button>
+        <button type="button" class="icon-btn" id="topRightBtn" onclick="handleTopRightAction()" title="Tambah Celengan / Bagikan">＋</button>
       </div>
     </div>
 
-    <!-- OVERVIEW TAB -->
+    <!-- ========================================== -->
+    <!-- OVERVIEW TAB (DUAL MODE: SOLO & TOGETHER)  -->
+    <!-- ========================================== -->
     <section id="tab-overview">
-      <!-- Arc Gauge -->
-      <div class="gauge-card">
-        <div class="gauge-wrap">
-          <svg class="gauge-svg" viewBox="0 0 240 145">
-            <defs>
-              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#8b6eff" />
-                <stop offset="100%" stop-color="#c084fc" />
-              </linearGradient>
-            </defs>
-            <path class="gauge-bg" d="M 28 112 A 92 92 0 0 1 212 112" />
-            <path
-              id="gaugeArc"
-              class="gauge-fill"
-              d="M 28 112 A 92 92 0 0 1 212 112"
-              stroke-dasharray="289.03"
-              stroke-dashoffset="289.03"
-            />
-          </svg>
-          <div class="gauge-center">
-            <div class="pct-badge" id="persenTercapai">0%</div>
-            <div class="gauge-label" id="judulTarget">Target Tabungan Bersama</div>
-            <div class="gauge-total" id="totalTerkumpul">Rp0</div>
-            <div class="gauge-sub" id="sisaTargetText">Rp0 tersisa dari Rp5.000.000</div>
-            <div class="gauge-pace" id="paceText">Wajib isi target harian dulu</div>
+      <!-- 1. MODE SOLO: CELENGANKU VIEW -->
+      <div id="solo-view">
+        <!-- Solo Streak Card -->
+        <div class="streak-card dim" id="soloStreakCard">
+          <div class="flame-box">
+            <svg class="flame-svg" width="28" height="32" viewBox="0 0 28 32" fill="none">
+              <defs>
+                <linearGradient id="flameGradSolo" x1="14" y1="2" x2="14" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffe066" />
+                  <stop offset="48%" stop-color="#ff922b" />
+                  <stop offset="100%" stop-color="#f03e3e" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M15.8 2.4C15.8 2.4 23.8 8.2 23.8 17.8C23.8 23.9 19.4 29.2 13.8 29.2C8.2 29.2 4.2 24.5 4.2 19.1C4.2 14.9 6.7 11.4 8.9 9.5C8.5 11.8 9.6 13.4 11.1 13.6C9.7 9.5 12.1 5.1 15.8 2.4Z"
+                fill="url(#flameGradSolo)"
+              />
+              <path
+                d="M14.1 16.2C14.1 16.2 18.2 19.1 18.2 23.4C18.2 26.2 16.2 28.5 13.7 28.5C11.2 28.5 9.5 26.3 9.5 23.9C9.5 22 10.6 20.4 11.7 19.5C11.6 20.7 12.2 21.5 13 21.6C12.4 19.5 13.1 17.5 14.1 16.2Z"
+                fill="#fff3bf"
+              />
+            </svg>
+          </div>
+          <div class="streak-info">
+            <div class="streak-count" id="soloStreakCount">0 hari berturut-turut</div>
+            <div class="streak-sub" id="soloStreakSub">Setor hari ini untuk menyalakan streak solo!</div>
+          </div>
+          <div class="streak-pills">
+            <span class="ready-chip wait" id="soloTodayChip">Hari ini: Belum</span>
           </div>
         </div>
-      </div>
 
-      <!-- Streak Card -->
-      <div class="streak-card dim" id="streakCard">
-        <div class="flame-box">
-          <svg class="flame-svg" width="28" height="32" viewBox="0 0 28 32" fill="none">
-            <defs>
-              <linearGradient id="flameGrad" x1="14" y1="2" x2="14" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffe066" />
-                <stop offset="48%" stop-color="#ff922b" />
-                <stop offset="100%" stop-color="#f03e3e" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M15.8 2.4C15.8 2.4 23.8 8.2 23.8 17.8C23.8 23.9 19.4 29.2 13.8 29.2C8.2 29.2 4.2 24.5 4.2 19.1C4.2 14.9 6.7 11.4 8.9 9.5C8.5 11.8 9.6 13.4 11.1 13.6C9.7 9.5 12.1 5.1 15.8 2.4Z"
-              fill="url(#flameGrad)"
-            />
-            <path
-              d="M14.1 16.2C14.1 16.2 18.2 19.1 18.2 23.4C18.2 26.2 16.2 28.5 13.7 28.5C11.2 28.5 9.5 26.3 9.5 23.9C9.5 22 10.6 20.4 11.7 19.5C11.6 20.7 12.2 21.5 13 21.6C12.4 19.5 13.1 17.5 14.1 16.2Z"
-              fill="#fff3bf"
-            />
-          </svg>
-        </div>
-        <div class="streak-info">
-          <div class="streak-count" id="streakCountText">0 hari berturut-turut</div>
-          <div class="streak-sub" id="streakStatusText">Percikan • Reset tiap jam 12 malam</div>
-        </div>
-        <div class="streak-pills">
-          <span class="ready-chip wait" id="chipRafka">Rafka: 0%</span>
-          <span class="ready-chip wait" id="chipPartner">Partner: 0%</span>
-        </div>
-      </div>
+        <!-- Solo List View -->
+        <div id="soloListView">
+          <div class="solo-subtabs">
+            <button type="button" class="solo-subtab-btn active" id="soloTabActive" onclick="setSoloFilter('active')">
+              Berlangsung (<span id="soloCountActive">0</span>)
+            </button>
+            <button type="button" class="solo-subtab-btn" id="soloTabDone" onclick="setSoloFilter('done')">
+              Tercapai (<span id="soloCountDone">0</span>)
+            </button>
+          </div>
 
-      <!-- Quick Add / Withdraw Trigger -->
-      <button type="button" class="quick-action-btn" id="quickActionBtn" onclick="handleQuickAction()">
-        <span class="plus-circle" id="quickActionIcon">+</span>
-        <span id="quickActionText">Catat Setor atau Tarik Tabungan</span>
-      </button>
+          <div id="soloGoalsList"></div>
 
-      <!-- Partner Contribution Card -->
-      <div class="card banner-default" id="partnerSplitCard">
-        <div class="split-grid">
-          <div class="member-col">
-            <div class="member-header">
-              <div class="avatar-slot">
-                <span class="avatar border-default" id="avatarRafka">R</span>
+          <button type="button" class="btn-primary" style="margin-top: 4px;" onclick="openSoloGoalModal()">
+            + Tambah Celengan Baru
+          </button>
+        </div>
+
+        <!-- Solo Detail View -->
+        <div id="soloDetailView" class="hidden">
+          <div class="solo-detail-topbar">
+            <div class="solo-detail-left">
+              <button type="button" class="icon-btn" onclick="closeSoloDetail()" title="Kembali">‹</button>
+              <strong id="detailGoalTitle" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Nama Tabungan</strong>
+            </div>
+            <div class="solo-detail-actions">
+              <button type="button" class="icon-btn" onclick="editCurrentSoloGoal()" title="Edit Celengan">✏️</button>
+              <button type="button" class="icon-btn" onclick="deleteCurrentSoloGoal()" title="Hapus Celengan">🗑</button>
+            </div>
+          </div>
+
+          <div class="card banner-default" id="soloDetailBannerCard" style="padding: 14px;">
+            <div class="solo-goal-photo-wrap" id="detailGoalPhotoWrap"></div>
+
+            <div class="solo-goal-meta-row">
+              <div>
+                <div class="solo-goal-target" id="detailGoalTarget">Rp0</div>
+                <div class="solo-goal-plan" id="detailGoalPlan">Rp0 Perhari</div>
               </div>
-              <span id="labelNamaRafka">Rafka</span>
-              <span class="member-pct" id="pctRafka">0%</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">Setor</span>
-              <span class="val-setor" id="setorRafka">Rp0</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">Tarik</span>
-              <span class="val-tarik" id="tarikRafka">-Rp0</span>
-            </div>
-          </div>
-
-          <div class="member-col">
-            <div class="member-header right">
-              <span class="member-pct" id="pctPartner">0%</span>
-              <span id="labelNamaPartner">Partner</span>
-              <div class="avatar-slot">
-                <span class="avatar border-default" id="avatarPartner">P</span>
+              <div class="ring-badge" id="detailGoalRing">
+                <span id="detailGoalPct">0%</span>
               </div>
             </div>
-            <div class="stat-row">
-              <span class="stat-label">Setor</span>
-              <span class="val-setor" id="setorPartner">Rp0</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">Tarik</span>
-              <span class="val-tarik" id="tarikPartner">-Rp0</span>
+
+            <div class="solo-info-table">
+              <div class="stat-row">
+                <span class="stat-label">Tanggal Dibuat</span>
+                <strong id="detailGoalCreated">-</strong>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Estimasi</span>
+                <strong id="detailGoalEstimate">-</strong>
+              </div>
             </div>
           </div>
+
+          <div class="card">
+            <div class="solo-balance-grid">
+              <div>
+                <div class="stat-label" style="font-size: 12px; margin-bottom: 4px;">Terkumpul</div>
+                <div class="val-setor" style="font-size: 16px; font-weight: 800;" id="detailGoalCollected">Rp0</div>
+              </div>
+              <div>
+                <div class="stat-label" style="font-size: 12px; margin-bottom: 4px;">Kekurangan</div>
+                <div class="val-tarik" style="font-size: 16px; font-weight: 800;" id="detailGoalRemaining">Rp0</div>
+              </div>
+            </div>
+
+            <div class="section-title" style="margin-bottom: 6px;">
+              <span>Riwayat Celengan Ini</span>
+              <span class="muted" id="detailGoalTxCount">0 catatan</span>
+            </div>
+            <div id="detailGoalTxList"></div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="openSoloTxModal('setor')">
+            ✎ Catat Tabungan (+ / −)
+          </button>
         </div>
       </div>
 
-      <!-- Partner Sync Strip -->
-      <div class="card info-strip">
-        <div class="info-left">
-          <div class="info-icon-box">💜</div>
-          <div>
-            <div class="info-title">PIGGY BANK TOGETHER</div>
-            <div class="info-desc" id="dailyStatusDesc">Wajib atur target pemasukan harian per orang agar bisa nabung.</div>
+      <!-- 2. MODE BERSAMA: PIGGY BANK TOGETHER VIEW -->
+      <div id="together-view" class="hidden">
+        <!-- Arc Gauge -->
+        <div class="gauge-card">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 240 145">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b6eff" />
+                  <stop offset="100%" stop-color="#c084fc" />
+                </linearGradient>
+              </defs>
+              <path class="gauge-bg" d="M 28 112 A 92 92 0 0 1 212 112" />
+              <path
+                id="gaugeArc"
+                class="gauge-fill"
+                d="M 28 112 A 92 92 0 0 1 212 112"
+                stroke-dasharray="289.03"
+                stroke-dashoffset="289.03"
+              />
+            </svg>
+            <div class="gauge-center">
+              <div class="pct-badge" id="persenTercapai">0%</div>
+              <div class="gauge-label" id="judulTarget">Target Tabungan Bersama</div>
+              <div class="gauge-total" id="totalTerkumpul">Rp0</div>
+              <div class="gauge-sub" id="sisaTargetText">Rp0 tersisa dari Rp5.000.000</div>
+              <div class="gauge-pace" id="paceText">Wajib isi target harian dulu</div>
+            </div>
           </div>
         </div>
-        <button type="button" class="icon-btn" onclick="copyShareLink()" title="Salin Link">↗</button>
-      </div>
 
-      <!-- Target & Goal Quick Edit Card -->
-      <div class="card info-strip" style="cursor: pointer;" onclick="openTargetModal()">
-        <div class="info-left">
-          <div class="info-icon-box">🎯</div>
-          <div>
-            <div class="info-title">Target & Pemasukan Harian</div>
-            <div class="info-desc" id="targetSummaryDesc">Atur judul, nominal target, dan target harian per orang.</div>
+        <!-- Streak Card -->
+        <div class="streak-card dim" id="streakCard">
+          <div class="flame-box">
+            <svg class="flame-svg" width="28" height="32" viewBox="0 0 28 32" fill="none">
+              <defs>
+                <linearGradient id="flameGrad" x1="14" y1="2" x2="14" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffe066" />
+                  <stop offset="48%" stop-color="#ff922b" />
+                  <stop offset="100%" stop-color="#f03e3e" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M15.8 2.4C15.8 2.4 23.8 8.2 23.8 17.8C23.8 23.9 19.4 29.2 13.8 29.2C8.2 29.2 4.2 24.5 4.2 19.1C4.2 14.9 6.7 11.4 8.9 9.5C8.5 11.8 9.6 13.4 11.1 13.6C9.7 9.5 12.1 5.1 15.8 2.4Z"
+                fill="url(#flameGrad)"
+              />
+              <path
+                d="M14.1 16.2C14.1 16.2 18.2 19.1 18.2 23.4C18.2 26.2 16.2 28.5 13.7 28.5C11.2 28.5 9.5 26.3 9.5 23.9C9.5 22 10.6 20.4 11.7 19.5C11.6 20.7 12.2 21.5 13 21.6C12.4 19.5 13.1 17.5 14.1 16.2Z"
+                fill="#fff3bf"
+              />
+            </svg>
+          </div>
+          <div class="streak-info">
+            <div class="streak-count" id="streakCountText">0 hari berturut-turut</div>
+            <div class="streak-sub" id="streakStatusText">Percikan • Reset tiap jam 12 malam</div>
+          </div>
+          <div class="streak-pills">
+            <span class="ready-chip wait" id="chipRafka">Rafka: 0%</span>
+            <span class="ready-chip wait" id="chipPartner">Partner: 0%</span>
           </div>
         </div>
-        <span class="muted">Ubah ›</span>
+
+        <!-- Quick Add / Withdraw Trigger -->
+        <button type="button" class="quick-action-btn" id="quickActionBtn" onclick="handleQuickAction()">
+          <span class="plus-circle" id="quickActionIcon">+</span>
+          <span id="quickActionText">Catat Setor atau Tarik Tabungan</span>
+        </button>
+
+        <!-- Partner Contribution Card -->
+        <div class="card banner-default" id="partnerSplitCard">
+          <div class="split-grid">
+            <div class="member-col">
+              <div class="member-header">
+                <div class="avatar-slot">
+                  <span class="avatar border-default" id="avatarRafka">R</span>
+                </div>
+                <span id="labelNamaRafka">Rafka</span>
+                <span class="member-pct" id="pctRafka">0%</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Setor</span>
+                <span class="val-setor" id="setorRafka">Rp0</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Tarik</span>
+                <span class="val-tarik" id="tarikRafka">-Rp0</span>
+              </div>
+            </div>
+
+            <div class="member-col">
+              <div class="member-header right">
+                <span class="member-pct" id="pctPartner">0%</span>
+                <span id="labelNamaPartner">Partner</span>
+                <div class="avatar-slot">
+                  <span class="avatar border-default" id="avatarPartner">P</span>
+                </div>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Setor</span>
+                <span class="val-setor" id="setorPartner">Rp0</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Tarik</span>
+                <span class="val-tarik" id="tarikPartner">-Rp0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partner Sync Strip -->
+        <div class="card info-strip">
+          <div class="info-left">
+            <div class="info-icon-box">💜</div>
+            <div>
+              <div class="info-title">PIGGY BANK TOGETHER</div>
+              <div class="info-desc" id="dailyStatusDesc">Wajib atur target pemasukan harian per orang agar bisa nabung.</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" onclick="copyShareLink()" title="Salin Link">↗</button>
+        </div>
+
+        <!-- Target & Goal Quick Edit Card -->
+        <div class="card info-strip" style="cursor: pointer;" onclick="openTargetModal()">
+          <div class="info-left">
+            <div class="info-icon-box">🎯</div>
+            <div>
+              <div class="info-title">Target & Pemasukan Harian</div>
+              <div class="info-desc" id="targetSummaryDesc">Atur judul, nominal target, dan target harian per orang.</div>
+            </div>
+          </div>
+          <span class="muted">Ubah ›</span>
+        </div>
       </div>
     </section>
 
@@ -1224,7 +1686,7 @@
     <section id="tab-transactions" class="hidden">
       <div class="card">
         <div class="section-title">
-          <span>Riwayat Setor & Tarik</span>
+          <span id="historyTabTitle">Riwayat Celenganku (Solo)</span>
           <span class="muted" id="txCountLabel">0 transaksi</span>
         </div>
         <div id="listRiwayat">
@@ -1241,7 +1703,7 @@
           <span class="coin-pill">🟡 <span id="shopKoinLabel">0</span></span>
         </div>
         <div class="info-desc" style="margin-bottom: 12px;">
-          Koleksi border & banner dari game Sudoku—setiap setor tabungan otomatis memberi koin (Rp5.000 = 1 koin).
+          Hias profil dan kartu tabunganmu dengan border &amp; banner—setiap setor tabungan otomatis memberi koin (Rp5.000 = 1 koin).
         </div>
         <div class="shop-tabs">
           <button type="button" class="shop-tab-btn active" id="tabShopBorder" onclick="switchShopCategory('border')">
@@ -1256,42 +1718,27 @@
       </div>
     </section>
 
-    <!-- CHARTS / SUMMARY TAB -->
-    <section id="tab-charts" class="hidden">
-      <div class="card">
-        <div class="section-title">
-          <span>Ringkasan Arus Kas</span>
-          <span class="muted">Real-time</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0;">
-          <span class="stat-label">Total Pemasukan (Setor)</span>
-          <span class="val-setor" id="chartTotalSetor">Rp0</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0;">
-          <span class="stat-label">Total Pengeluaran (Tarik)</span>
-          <span class="val-tarik" id="chartTotalTarik">-Rp0</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0;">
-          <span class="stat-label">Target Harian per Orang</span>
-          <span style="font-weight: 700;" id="chartTargetHarian">Belum diatur</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0;">
-          <span class="stat-label">Streak Bersama Aktif</span>
-          <span style="font-weight: 700; color: #ff9e2c;" id="chartStreakAktif">0 hari</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0;">
-          <span class="stat-label">Total Hari Terpenuhi Keduanya</span>
-          <span class="val-setor" id="chartHariTerpenuhi">0 hari</span>
-        </div>
-        <div class="stat-row" style="padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 6px; padding-top: 12px;">
-          <span style="font-weight: 700;">Saldo Bersih Saat Ini</span>
-          <span style="font-weight: 800; font-size: 15px;" id="chartSaldoBersih">Rp0</span>
-        </div>
-      </div>
-    </section>
-
     <!-- SETTINGS TAB -->
     <section id="tab-settings" class="hidden">
+      <!-- Mode Aplikasi -->
+      <div class="card">
+        <div class="section-title">
+          <span>Mode Tabungan</span>
+          <span class="muted" id="settingsModeBadge">Mode Solo</span>
+        </div>
+        <p class="info-desc" style="margin-top: 0; margin-bottom: 12px;">
+          Pilih <strong>Solo (Celenganku)</strong> untuk menabung sendirian dengan foto target &amp; streak pribadi, atau <strong>Bersama</strong> untuk tabungan berdua.
+        </p>
+        <div class="type-toggle" style="margin-bottom: 0;">
+          <button type="button" class="type-btn active-setor" id="btnModeSolo" onclick="setAppMode('solo')">
+            👤 Solo (Celenganku)
+          </button>
+          <button type="button" class="type-btn" id="btnModeTogether" onclick="setAppMode('together')">
+            👥 Bersama
+          </button>
+        </div>
+      </div>
+
       <!-- Profil Umum -->
       <div class="card" id="settingsProfileCard">
         <div class="section-title">
@@ -1311,9 +1758,9 @@
         </div>
 
         <label for="inputNamaProfil">Nama Tampilan Kamu</label>
-        <input type="text" id="inputNamaProfil" placeholder="Contoh: Rafka / Nama Temanmu" />
+        <input type="text" id="inputNamaProfil" placeholder="Contoh: Rafka" />
 
-        <label for="inputPeranDefault">Peran Akun di Tabungan</label>
+        <label for="inputPeranDefault">Peran Akun di Mode Bersama</label>
         <select id="inputPeranDefault">
           <option value="Rafka">Rafka (Akun Utama)</option>
           <option value="Partner">Partner (Akun Teman/Pasangan)</option>
@@ -1323,10 +1770,10 @@
         <button type="button" class="btn-secondary" style="margin-top: 8px;" onclick="hapusFotoProfil()">Hapus Foto Profil</button>
       </div>
 
-      <!-- Pengaturan Target Tabungan -->
-      <div class="card">
+      <!-- Pengaturan Target Mode Bersama -->
+      <div class="card" id="togetherSettingsCard">
         <div class="section-title">
-          <span>Pengaturan Target Tabungan</span>
+          <span>Pengaturan Target (Mode Bersama)</span>
         </div>
         <label for="inputJudulBaru">Judul Tabungan</label>
         <input type="text" id="inputJudulBaru" placeholder="Contoh: Tenda / Liburan" />
@@ -1338,16 +1785,6 @@
         <input type="number" id="inputHarianBaru" placeholder="Wajib diisi, contoh: 10000" min="100" step="500" />
 
         <button type="button" class="btn-primary" onclick="updateTarget()">Simpan Perubahan Target</button>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <span>Bagikan Akses</span>
-        </div>
-        <p class="info-desc" style="margin-top: 0; margin-bottom: 12px;">
-          Kirim tautan aplikasi ke partner supaya bisa buka di HP masing-masing dan atur profilnya sendiri.
-        </p>
-        <button type="button" class="btn-secondary" onclick="copyShareLink()">Salin Link Aplikasi</button>
       </div>
     </section>
   </div>
@@ -1363,7 +1800,7 @@
       <span>History</span>
     </button>
     <div class="fab-wrap">
-      <button type="button" class="fab-btn" onclick="handleQuickAction()" title="Tambah Transaksi">+</button>
+      <button type="button" class="fab-btn" onclick="handleFabClick()" title="Tambah">+</button>
     </div>
     <button type="button" class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
       <span class="nav-ico">🛍</span>
@@ -1375,11 +1812,147 @@
     </button>
   </nav>
 
-  <!-- Modal Tambah Setor / Tarik -->
+  <!-- ================================================= -->
+  <!-- MODAL 1: TAMBAH / EDIT CELENGAN SOLO (CELENGANKU) -->
+  <!-- ================================================= -->
+  <div class="modal-backdrop" id="soloGoalModal" onclick="handleBackdropClick(event, 'soloGoalModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="soloGoalModalTitle">Tambah Celengan</h3>
+        <button type="button" class="close-x" onclick="closeModal('soloGoalModal')">✕</button>
+      </div>
+
+      <!-- Foto Target Tabungan -->
+      <div class="solo-photo-picker-box" id="soloGoalPhotoPreviewBox" onclick="openPhotoSourceModal()">
+        <div class="solo-photo-placeholder">
+          <span style="font-size: 26px;">🖼️</span>
+          <span>Ketuk untuk tambah foto tabungan (misal: foto tenda)</span>
+        </div>
+      </div>
+
+      <input type="file" id="soloGalleryInput" accept="image/*" class="hidden" onchange="handleSoloGoalPhoto(event)" />
+      <input type="file" id="soloCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleSoloGoalPhoto(event)" />
+
+      <label for="soloGoalNameInput">Nama Tabungan</label>
+      <input type="text" id="soloGoalNameInput" placeholder="Contoh: Tenda Camping" />
+
+      <label for="soloGoalTargetInput">Target Tabungan (Rp)</label>
+      <input type="number" id="soloGoalTargetInput" placeholder="Contoh: 500000" min="1000" step="1000" />
+
+      <label>Rencana Pengisian</label>
+      <div class="freq-tabs">
+        <button type="button" class="freq-tab-btn active" id="freqBtnHarian" onclick="setSoloFrequency('harian')">Harian</button>
+        <button type="button" class="freq-tab-btn" id="freqBtnMingguan" onclick="setSoloFrequency('mingguan')">Mingguan</button>
+        <button type="button" class="freq-tab-btn" id="freqBtnBulanan" onclick="setSoloFrequency('bulanan')">Bulanan</button>
+      </div>
+
+      <label for="soloGoalPlanInput">Nominal Pengisian (ketuk ikon kalender ceklis untuk estimasi)</label>
+      <div class="nominal-cal-row">
+        <input type="number" id="soloGoalPlanInput" placeholder="Contoh: 10000" min="100" step="500" />
+        <button type="button" class="cal-check-btn" onclick="openSoloEstimateModal()" title="Lihat Estimasi Tercapai">
+          📅✓
+        </button>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveSoloGoal()">Simpan Celengan</button>
+      <button type="button" class="btn-secondary hidden" id="removeSoloPhotoBtn" style="margin-top: 8px;" onclick="removeSoloGoalDraftPhoto()">
+        Hapus Foto Tabungan
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 2: PILIH SUMBER GAMBAR (KAMERA/GALERI) -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" id="photoSourceModal" onclick="handleBackdropClick(event, 'photoSourceModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Pilih Sumber Gambar</h3>
+        <button type="button" class="close-x" onclick="closeModal('photoSourceModal')">✕</button>
+      </div>
+      <button type="button" class="source-option-btn" onclick="triggerSoloPhotoInput('camera')">
+        <span>📷</span>
+        <span>Kamera</span>
+      </button>
+      <button type="button" class="source-option-btn" onclick="triggerSoloPhotoInput('gallery')">
+        <span>🖼️</span>
+        <span>Galeri</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 3: ESTIMASI TERCAPAI (KALENDER CEKLIS) -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" id="soloEstimateModal" onclick="handleBackdropClick(event, 'soloEstimateModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Estimasi</h3>
+        <button type="button" class="close-x" onclick="closeModal('soloEstimateModal')">✕</button>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <div class="stat-label" style="margin-bottom: 2px;">Target</div>
+        <div style="font-size: 16px; font-weight: 800;" id="estTargetText">Rp0</div>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <div class="stat-label" style="margin-bottom: 2px;">Rencana Pengisian</div>
+        <div style="font-size: 15px; font-weight: 700;" id="estPlanText">Rp0 Perhari</div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <div class="stat-label" style="margin-bottom: 2px;">Estimasi Tercapai</div>
+        <div style="font-size: 15px; font-weight: 800; color: #c4b5fd;" id="estDateText">-</div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="closeModal('soloEstimateModal')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 4: CATAT TABUNGAN SOLO (+ / -)         -->
+  <!-- ============================================ -->
+  <div class="modal-backdrop" id="soloTxModal" onclick="handleBackdropClick(event, 'soloTxModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="soloTxModalTitle">Catat Tabungan</h3>
+        <button type="button" class="close-x" onclick="closeModal('soloTxModal')">✕</button>
+      </div>
+
+      <div class="type-toggle">
+        <button type="button" class="type-btn active-setor" id="soloBtnTypeSetor" onclick="setSoloTxType('setor')">
+          + Tambah
+        </button>
+        <button type="button" class="type-btn" id="soloBtnTypeTarik" onclick="setSoloTxType('tarik')">
+          − Kurangi
+        </button>
+      </div>
+
+      <label for="soloGoalSelect">Pilih Celengan</label>
+      <select id="soloGoalSelect" onchange="updateSoloQuickChips()"></select>
+
+      <label for="soloNominalInput">Nominal (Rp)</label>
+      <input type="number" id="soloNominalInput" placeholder="Contoh: 10000" min="1" />
+
+      <div class="quick-chip-row" id="soloQuickChips"></div>
+
+      <label for="soloNoteInput">Keterangan (opsional)</label>
+      <input type="text" id="soloNoteInput" placeholder="Contoh: Nabung harian" />
+
+      <button type="button" class="btn-primary" id="soloSubmitTxBtn" onclick="saveSoloTransaction()">
+        Simpan
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL 5: CATAT TRANSAKSI MODE BERSAMA        -->
+  <!-- ============================================ -->
   <div class="modal-backdrop" id="txModal" onclick="handleBackdropClick(event, 'txModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>Catat Transaksi</h3>
+        <h3>Catat Transaksi Bersama</h3>
         <button type="button" class="close-x" onclick="closeModal('txModal')">✕</button>
       </div>
 
@@ -1392,7 +1965,7 @@
         </button>
       </div>
 
-      <label for="penyetor">Siapa yang melakukan? (Otomatis sesuai profil HP ini)</label>
+      <label for="penyetor">Siapa yang melakukan?</label>
       <select id="penyetor">
         <option value="Rafka">Rafka</option>
         <option value="Partner">Partner</option>
@@ -1410,11 +1983,13 @@
     </div>
   </div>
 
-  <!-- Modal Ubah Target & Harian Wajib -->
+  <!-- ============================================ -->
+  <!-- MODAL 6: ATUR TARGET MODE BERSAMA            -->
+  <!-- ============================================ -->
   <div class="modal-backdrop" id="targetModal" onclick="handleBackdropClick(event, 'targetModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>Atur Target & Harian Wajib</h3>
+        <h3>Atur Target &amp; Harian Wajib</h3>
         <button type="button" class="close-x" onclick="closeModal('targetModal')">✕</button>
       </div>
 
@@ -1448,6 +2023,8 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
+    // Shared Together Refs
     const transaksiRef = db.ref('tabungan_bersama/transaksi');
     const targetRef = db.ref('tabungan_bersama/target');
     const judulRef = db.ref('tabungan_bersama/judul');
@@ -1455,7 +2032,12 @@
     const koinRef = db.ref('tabungan_bersama/poin');
     const cosRef = db.ref('tabungan_bersama/cosmetics');
 
+    // Solo Refs
+    const soloGoalsRef = db.ref('tabungan_solo/goals');
+    const soloTxRef = db.ref('tabungan_solo/transaksi');
+
     const PROFILE_KEY = "piggy_bank_user_profile_v1";
+    const MODE_KEY = "piggy_bank_app_mode_v1";
     const ARC_LENGTH = 289.03;
 
     const shopBorders = [
@@ -1475,6 +2057,10 @@
       { id: "banner-emperor", name: "Emperor Realm", price: 120, desc: "Gradasi mewah bergerak & menyala." }
     ];
 
+    let appMode = localStorage.getItem(MODE_KEY) || "solo";
+    let currentTabName = "overview";
+
+    // Together State
     let currentJudul = "Target Tabungan Bersama";
     let currentTarget = 5000000;
     let currentTargetHarian = 0;
@@ -1482,6 +2068,16 @@
     let currentKoin = 0;
     let selectedTxType = "setor";
     let activeDayKey = getDayKey(Date.now());
+
+    // Solo State
+    let soloGoalsMap = {};
+    let soloTxList = [];
+    let soloFilter = "active";
+    let selectedSoloGoalId = null;
+    let editingSoloGoalId = null;
+    let draftSoloPhoto = "";
+    let draftSoloFreq = "harian";
+    let soloTxType = "setor";
 
     let sharedCosmetics = {
       ownedBorders: ["border-default"],
@@ -1520,6 +2116,73 @@
       return clean ? clean.charAt(0).toUpperCase() : "U";
     }
 
+    /* =========================== */
+    /* MODE SWITCHING (SOLO/DUO)   */
+    /* =========================== */
+    function setAppMode(mode) {
+      appMode = mode === "together" ? "together" : "solo";
+      localStorage.setItem(MODE_KEY, appMode);
+      applyAppModeUI();
+    }
+
+    function toggleAppMode() {
+      setAppMode(appMode === "solo" ? "together" : "solo");
+    }
+
+    function applyAppModeUI() {
+      const isSolo = appMode === "solo";
+
+      document.getElementById("modeIcon").textContent = isSolo ? "👤" : "👥";
+      document.getElementById("modeText").textContent = isSolo ? "Solo" : "Bersama";
+      document.getElementById("topRightBtn").textContent = isSolo ? "＋" : "🔗";
+      document.getElementById("topRightBtn").title = isSolo ? "Tambah Celengan Baru" : "Bagikan Link";
+
+      document.getElementById("solo-view").classList.toggle("hidden", !isSolo);
+      document.getElementById("together-view").classList.toggle("hidden", isSolo);
+
+      document.getElementById("settingsModeBadge").textContent = isSolo ? "Mode Solo" : "Mode Bersama";
+      document.getElementById("btnModeSolo").className = isSolo ? "type-btn active-setor" : "type-btn";
+      document.getElementById("btnModeTogether").className = !isSolo ? "type-btn active-setor" : "type-btn";
+      document.getElementById("togetherSettingsCard").classList.toggle("hidden", isSolo);
+
+      document.getElementById("historyTabTitle").textContent = isSolo
+        ? "Riwayat Celenganku (Solo)"
+        : "Riwayat Setor & Tarik (Bersama)";
+
+      if (isSolo) {
+        renderSoloStreak();
+        renderSoloGoals();
+        renderSoloHistoryTab();
+      } else {
+        renderGaugeAndStats(latestStats);
+        renderTogetherHistoryTab();
+      }
+    }
+
+    function handleTopRightAction() {
+      if (appMode === "solo") {
+        openSoloGoalModal();
+      } else {
+        copyShareLink();
+      }
+    }
+
+    function handleFabClick() {
+      if (appMode === "solo") {
+        const goalIds = Object.keys(soloGoalsMap);
+        if (!goalIds.length) {
+          openSoloGoalModal();
+        } else {
+          openSoloTxModal("setor");
+        }
+      } else {
+        handleQuickAction("setor");
+      }
+    }
+
+    /* =========================== */
+    /* COSMETICS & PROFILE         */
+    /* =========================== */
     function applyCosmeticsUI() {
       const activeBorder = sharedCosmetics.activeBorder || "border-default";
       const activeBanner = sharedCosmetics.activeBanner || "banner-default";
@@ -1531,6 +2194,7 @@
       const avatarPartner = document.getElementById("avatarPartner");
       const profilePreview = document.getElementById("profileAvatarPreview");
       const splitCard = document.getElementById("partnerSplitCard");
+      const soloDetailBanner = document.getElementById("soloDetailBannerCard");
 
       [avatarRafka, avatarPartner, profilePreview].forEach((el) => {
         if (!el) return;
@@ -1538,10 +2202,11 @@
         el.classList.add(activeBorder);
       });
 
-      if (splitCard) {
-        allBannerClasses.forEach((cls) => splitCard.classList.remove(cls));
-        splitCard.classList.add(activeBanner);
-      }
+      [splitCard, soloDetailBanner].forEach((cardEl) => {
+        if (!cardEl) return;
+        allBannerClasses.forEach((cls) => cardEl.classList.remove(cls));
+        cardEl.classList.add(activeBanner);
+      });
 
       document.getElementById("koinDisplay").textContent = currentKoin;
       document.getElementById("shopKoinLabel").textContent = currentKoin;
@@ -1625,7 +2290,6 @@
       const namaInput = document.getElementById("inputNamaProfil").value.trim();
       const roleInput = document.getElementById("inputPeranDefault").value === "Partner" ? "Partner" : "Rafka";
 
-      // Developer Cheat Code lewat Nama Profil
       const lowerCode = namaInput.toLowerCase();
       if (lowerCode === "rafkadev" || lowerCode === "cxadev") {
         const bonusKoin = 500;
@@ -1645,9 +2309,601 @@
       userProfile.nama = namaInput || roleInput;
       saveProfileToStorage();
       renderProfileUI();
-      alert("Profil berhasil disimpan untuk perangkat ini!");
+      alert("Profil berhasil disimpan!");
     }
 
+    /* =========================== */
+    /* SOLO CELENGANKU LOGIC       */
+    /* =========================== */
+    function getFreqLabel(freq) {
+      if (freq === "mingguan") return "Perminggu";
+      if (freq === "bulanan") return "Perbulan";
+      return "Perhari";
+    }
+
+    function getFreqDays(freq) {
+      if (freq === "mingguan") return 7;
+      if (freq === "bulanan") return 30;
+      return 1;
+    }
+
+    function getSoloGoalCollected(goalId) {
+      let total = 0;
+      soloTxList.forEach((tx) => {
+        if (tx.goalId === goalId) {
+          total += Number(tx.jumlah) || 0;
+        }
+      });
+      return Math.max(0, total);
+    }
+
+    function setSoloFilter(filter) {
+      soloFilter = filter === "done" ? "done" : "active";
+      document.getElementById("soloTabActive").classList.toggle("active", soloFilter === "active");
+      document.getElementById("soloTabDone").classList.toggle("active", soloFilter === "done");
+      renderSoloGoals();
+    }
+
+    function renderSoloStreak() {
+      const todayKey = getDayKey(Date.now());
+      const depositDays = new Set();
+
+      soloTxList.forEach((tx) => {
+        const amt = Number(tx.jumlah) || 0;
+        if (amt > 0) {
+          depositDays.add(getDayKey(tx.timestamp || Date.now()));
+        }
+      });
+
+      const isLitToday = depositDays.has(todayKey);
+      let streakDays = 0;
+      let cursor = isLitToday ? todayKey : prevDayKey(todayKey);
+
+      while (depositDays.has(cursor)) {
+        streakDays += 1;
+        cursor = prevDayKey(cursor);
+      }
+
+      const card = document.getElementById("soloStreakCard");
+      const countEl = document.getElementById("soloStreakCount");
+      const subEl = document.getElementById("soloStreakSub");
+      const chipEl = document.getElementById("soloTodayChip");
+
+      card.classList.toggle("lit", isLitToday);
+      card.classList.toggle("dim", !isLitToday);
+
+      countEl.textContent = `${streakDays} hari berturut-turut`;
+      if (isLitToday) {
+        subEl.textContent = "Menyala • Kamu sudah setor hari ini (reset jam 00:00)";
+        chipEl.textContent = "Hari ini: Sudah ✓";
+        chipEl.className = "ready-chip ok";
+      } else if (streakDays > 0) {
+        subEl.textContent = "Setor hari ini sebelum jam 00:00 agar streak tidak putus!";
+        chipEl.textContent = "Hari ini: Belum";
+        chipEl.className = "ready-chip wait";
+      } else {
+        subEl.textContent = "Setor hari ini untuk mulai streak solo (reset jam 00:00)";
+        chipEl.textContent = "Hari ini: Belum";
+        chipEl.className = "ready-chip wait";
+      }
+    }
+
+    function renderSoloGoals() {
+      const entries = Object.entries(soloGoalsMap);
+      let activeCount = 0;
+      let doneCount = 0;
+
+      const filtered = [];
+      entries.forEach(([id, g]) => {
+        const target = Math.max(1, Number(g.target) || 0);
+        const collected = getSoloGoalCollected(id);
+        const isDone = collected >= target;
+        if (isDone) doneCount += 1;
+        else activeCount += 1;
+
+        if ((soloFilter === "done" && isDone) || (soloFilter === "active" && !isDone)) {
+          filtered.push({ id, ...g, collected, isDone });
+        }
+      });
+
+      document.getElementById("soloCountActive").textContent = activeCount;
+      document.getElementById("soloCountDone").textContent = doneCount;
+
+      const listEl = document.getElementById("soloGoalsList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card empty-state">${
+          soloFilter === "done"
+            ? "Belum ada celengan yang tercapai."
+            : "Belum ada celengan berlangsung. Ketuk tombol + di bawah untuk membuat celengan baru!"
+        }</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.reverse().forEach((g) => {
+        const target = Math.max(1, Number(g.target) || 1);
+        const plan = Math.max(1, Number(g.nominalRencana) || 10000);
+        const freq = g.frekuensi || "harian";
+        const pct = Math.min(100, Math.round((g.collected / target) * 100));
+        const sisa = Math.max(0, target - g.collected);
+        const periodsLeft = Math.ceil(sisa / plan);
+        const daysLeft = periodsLeft * getFreqDays(freq);
+
+        const photoHtml = g.photo
+          ? `<img src="${g.photo}" alt="${escapeHtml(g.nama)}" />`
+          : `<div class="solo-photo-placeholder"><span style="font-size:28px;">⛺</span><span>Belum ada foto target</span></div>`;
+
+        const footerText = g.isDone
+          ? "Target Tercapai 🎉"
+          : `${daysLeft.toLocaleString("id-ID")} Hari Lagi`;
+
+        const card = document.createElement("div");
+        card.className = "solo-goal-card";
+        card.onclick = () => openSoloDetail(g.id);
+        card.innerHTML = `
+          <div class="solo-goal-title">
+            <span>${escapeHtml(g.nama || "Celengan")}</span>
+            <span class="muted">Terkumpul ${formatRp(g.collected)}</span>
+          </div>
+          <div class="solo-goal-photo-wrap">${photoHtml}</div>
+          <div class="solo-goal-meta-row">
+            <div>
+              <div class="solo-goal-target">${formatRp(target)}</div>
+              <div class="solo-goal-plan">${formatRp(plan)} ${getFreqLabel(freq)}</div>
+            </div>
+            <div class="ring-badge" style="background: conic-gradient(#8b6eff ${pct * 3.6}deg, rgba(255,255,255,0.12) 0deg);">
+              <span>${pct}%</span>
+            </div>
+          </div>
+          <div class="solo-goal-footer">${footerText}</div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      if (selectedSoloGoalId && soloGoalsMap[selectedSoloGoalId]) {
+        renderSoloDetail();
+      } else if (selectedSoloGoalId) {
+        closeSoloDetail();
+      }
+    }
+
+    function openSoloDetail(goalId) {
+      selectedSoloGoalId = goalId;
+      document.getElementById("soloListView").classList.add("hidden");
+      document.getElementById("soloDetailView").classList.remove("hidden");
+      renderSoloDetail();
+    }
+
+    function closeSoloDetail() {
+      selectedSoloGoalId = null;
+      document.getElementById("soloDetailView").classList.add("hidden");
+      document.getElementById("soloListView").classList.remove("hidden");
+    }
+
+    function renderSoloDetail() {
+      const g = soloGoalsMap[selectedSoloGoalId];
+      if (!g) return;
+
+      const target = Math.max(1, Number(g.target) || 1);
+      const plan = Math.max(1, Number(g.nominalRencana) || 10000);
+      const freq = g.frekuensi || "harian";
+      const collected = getSoloGoalCollected(selectedSoloGoalId);
+      const sisa = Math.max(0, target - collected);
+      const pct = Math.min(100, Math.round((collected / target) * 100));
+      const periodsLeft = Math.ceil(sisa / plan);
+      const daysLeft = periodsLeft * getFreqDays(freq);
+
+      document.getElementById("detailGoalTitle").textContent = g.nama || "Celengan";
+      document.getElementById("detailGoalTarget").textContent = formatRp(target);
+      document.getElementById("detailGoalPlan").textContent = `${formatRp(plan)} ${getFreqLabel(freq)}`;
+      document.getElementById("detailGoalPct").textContent = `${pct}%`;
+      document.getElementById("detailGoalRing").style.background =
+        `conic-gradient(#8b6eff ${pct * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
+
+      const createdDate = new Date(Number(g.createdAt) || Date.now()).toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+      document.getElementById("detailGoalCreated").textContent = createdDate;
+      document.getElementById("detailGoalEstimate").textContent =
+        sisa === 0 ? "Target Tercapai 🎉" : `${daysLeft.toLocaleString("id-ID")} Hari Lagi`;
+
+      document.getElementById("detailGoalCollected").textContent = formatRp(collected);
+      document.getElementById("detailGoalRemaining").textContent = formatRp(sisa);
+
+      const photoWrap = document.getElementById("detailGoalPhotoWrap");
+      photoWrap.innerHTML = g.photo
+        ? `<img src="${g.photo}" alt="${escapeHtml(g.nama)}" />`
+        : `<div class="solo-photo-placeholder"><span style="font-size:28px;">⛺</span><span>Ketuk ikon pensil di atas untuk menambah foto</span></div>`;
+
+      const goalTxs = soloTxList.filter((t) => t.goalId === selectedSoloGoalId).reverse();
+      document.getElementById("detailGoalTxCount").textContent = `${goalTxs.length} catatan`;
+
+      const listEl = document.getElementById("detailGoalTxList");
+      if (!goalTxs.length) {
+        listEl.innerHTML = '<div class="empty-state" style="padding: 12px 0;">Belum ada catatan di celengan ini.</div>';
+      } else {
+        listEl.innerHTML = "";
+        goalTxs.forEach((item) => {
+          const isTarik = Number(item.jumlah) < 0;
+          const absVal = Math.abs(Number(item.jumlah) || 0);
+          const timeText = formatTanggalJamRealTime(item.timestamp);
+          const row = document.createElement("div");
+          row.className = "history-item";
+          row.innerHTML = `
+            <div class="history-main">
+              <div class="history-note">${escapeHtml(item.catatan || (isTarik ? "Penarikan" : "Setoran"))}</div>
+              <div class="history-time">${escapeHtml(timeText)}</div>
+            </div>
+            <div class="history-right">
+              <div class="history-amount ${isTarik ? "val-tarik" : "val-setor"}">
+                ${isTarik ? "-" : "+"}${formatRp(absVal)}
+              </div>
+              <button type="button" class="del-btn" onclick="deleteSoloTransaction('${item.id}')" title="Hapus">🗑</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    function openSoloGoalModal(editId = null) {
+      editingSoloGoalId = editId;
+      if (editId && soloGoalsMap[editId]) {
+        const g = soloGoalsMap[editId];
+        document.getElementById("soloGoalModalTitle").textContent = "Edit Celengan";
+        document.getElementById("soloGoalNameInput").value = g.nama || "";
+        document.getElementById("soloGoalTargetInput").value = g.target || "";
+        document.getElementById("soloGoalPlanInput").value = g.nominalRencana || "";
+        draftSoloPhoto = g.photo || "";
+        setSoloFrequency(g.frekuensi || "harian");
+      } else {
+        document.getElementById("soloGoalModalTitle").textContent = "Tambah Celengan";
+        document.getElementById("soloGoalNameInput").value = "";
+        document.getElementById("soloGoalTargetInput").value = "";
+        document.getElementById("soloGoalPlanInput").value = "10000";
+        draftSoloPhoto = "";
+        setSoloFrequency("harian");
+      }
+      renderDraftSoloPhoto();
+      document.getElementById("soloGoalModal").classList.add("show");
+    }
+
+    function editCurrentSoloGoal() {
+      if (selectedSoloGoalId) {
+        openSoloGoalModal(selectedSoloGoalId);
+      }
+    }
+
+    function deleteCurrentSoloGoal() {
+      if (!selectedSoloGoalId) return;
+      const g = soloGoalsMap[selectedSoloGoalId];
+      if (!confirm(`Hapus celengan "${g ? g.nama : "ini"}" beserta seluruh riwayatnya?`)) return;
+
+      const targetId = selectedSoloGoalId;
+      const deletes = [soloGoalsRef.child(targetId).remove()];
+      soloTxList.forEach((tx) => {
+        if (tx.goalId === targetId) {
+          deletes.push(soloTxRef.child(tx.id).remove());
+        }
+      });
+
+      Promise.all(deletes)
+        .then(() => closeSoloDetail())
+        .catch((err) => alert("Gagal menghapus celengan: " + err.message));
+    }
+
+    function setSoloFrequency(freq) {
+      draftSoloFreq = ["harian", "mingguan", "bulanan"].includes(freq) ? freq : "harian";
+      document.getElementById("freqBtnHarian").classList.toggle("active", draftSoloFreq === "harian");
+      document.getElementById("freqBtnMingguan").classList.toggle("active", draftSoloFreq === "mingguan");
+      document.getElementById("freqBtnBulanan").classList.toggle("active", draftSoloFreq === "bulanan");
+    }
+
+    function openPhotoSourceModal() {
+      document.getElementById("photoSourceModal").classList.add("show");
+    }
+
+    function triggerSoloPhotoInput(source) {
+      closeModal("photoSourceModal");
+      if (source === "camera") {
+        document.getElementById("soloCameraInput").click();
+      } else {
+        document.getElementById("soloGalleryInput").click();
+      }
+    }
+
+    function handleSoloGoalPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        alert("Pilih file gambar (JPG/PNG/WEBP).");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 720;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          draftSoloPhoto = canvas.toDataURL("image/jpeg", 0.72);
+          renderDraftSoloPhoto();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removeSoloGoalDraftPhoto() {
+      draftSoloPhoto = "";
+      renderDraftSoloPhoto();
+    }
+
+    function renderDraftSoloPhoto() {
+      const box = document.getElementById("soloGoalPhotoPreviewBox");
+      const removeBtn = document.getElementById("removeSoloPhotoBtn");
+      if (draftSoloPhoto) {
+        box.innerHTML = `
+          <img src="${draftSoloPhoto}" alt="Preview Foto Target" />
+          <div class="solo-photo-overlay-tag">📷 Ganti Foto</div>
+        `;
+        removeBtn.classList.remove("hidden");
+      } else {
+        box.innerHTML = `
+          <div class="solo-photo-placeholder">
+            <span style="font-size: 26px;">🖼️</span>
+            <span>Ketuk untuk tambah foto tabungan (Kamera / Galeri)</span>
+          </div>
+        `;
+        removeBtn.classList.add("hidden");
+      }
+    }
+
+    function openSoloEstimateModal() {
+      const targetVal = Number(document.getElementById("soloGoalTargetInput").value) || 0;
+      const planVal = Number(document.getElementById("soloGoalPlanInput").value) || 0;
+
+      if (targetVal <= 0 || planVal <= 0) {
+        alert("Isi Target Tabungan dan Nominal Pengisian terlebih dahulu!");
+        return;
+      }
+
+      const alreadyCollected = editingSoloGoalId ? getSoloGoalCollected(editingSoloGoalId) : 0;
+      const remaining = Math.max(0, targetVal - alreadyCollected);
+      const periods = Math.ceil(remaining / planVal);
+      const totalDays = periods * getFreqDays(draftSoloFreq);
+
+      const estDate = new Date();
+      estDate.setDate(estDate.getDate() + totalDays);
+      const formattedDate = estDate.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      document.getElementById("estTargetText").textContent = formatRp(targetVal);
+      document.getElementById("estPlanText").textContent = `${formatRp(planVal)} ${getFreqLabel(draftSoloFreq)}`;
+      document.getElementById("estDateText").textContent =
+        remaining === 0
+          ? "Sudah Tercapai Sekarang!"
+          : `${formattedDate} ( ${totalDays.toLocaleString("id-ID")} Hari )`;
+
+      document.getElementById("soloEstimateModal").classList.add("show");
+    }
+
+    function saveSoloGoal() {
+      const nama = document.getElementById("soloGoalNameInput").value.trim();
+      const target = Math.round(Number(document.getElementById("soloGoalTargetInput").value) || 0);
+      const nominalRencana = Math.round(Number(document.getElementById("soloGoalPlanInput").value) || 0);
+
+      if (!nama) {
+        alert("Masukkan nama tabungan (contoh: Tenda Camping).");
+        return;
+      }
+      if (target <= 0) {
+        alert("Masukkan nominal target tabungan yang valid.");
+        return;
+      }
+      if (nominalRencana <= 0) {
+        alert("Masukkan nominal rencana pengisian yang valid.");
+        return;
+      }
+
+      const payload = {
+        nama,
+        target,
+        frekuensi: draftSoloFreq,
+        nominalRencana,
+        photo: draftSoloPhoto || "",
+        createdAt: editingSoloGoalId && soloGoalsMap[editingSoloGoalId]
+          ? (soloGoalsMap[editingSoloGoalId].createdAt || Date.now())
+          : Date.now()
+      };
+
+      const op = editingSoloGoalId
+        ? soloGoalsRef.child(editingSoloGoalId).set(payload)
+        : soloGoalsRef.push(payload);
+
+      op.then(() => {
+        closeModal("soloGoalModal");
+      }).catch((err) => alert("Gagal menyimpan celengan: " + err.message));
+    }
+
+    function setSoloTxType(type) {
+      soloTxType = type === "tarik" ? "tarik" : "setor";
+      document.getElementById("soloBtnTypeSetor").className =
+        soloTxType === "setor" ? "type-btn active-setor" : "type-btn";
+      document.getElementById("soloBtnTypeTarik").className =
+        soloTxType === "tarik" ? "type-btn active-tarik" : "type-btn";
+    }
+
+    function openSoloTxModal(type = "setor") {
+      const entries = Object.entries(soloGoalsMap);
+      if (!entries.length) {
+        openSoloGoalModal();
+        return;
+      }
+
+      const selectEl = document.getElementById("soloGoalSelect");
+      selectEl.innerHTML = "";
+      entries.forEach(([id, g]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = g.nama || "Celengan";
+        selectEl.appendChild(opt);
+      });
+
+      if (selectedSoloGoalId && soloGoalsMap[selectedSoloGoalId]) {
+        selectEl.value = selectedSoloGoalId;
+      }
+
+      setSoloTxType(type);
+      document.getElementById("soloNominalInput").value = "";
+      document.getElementById("soloNoteInput").value = "";
+      updateSoloQuickChips();
+      document.getElementById("soloTxModal").classList.add("show");
+      setTimeout(() => document.getElementById("soloNominalInput").focus(), 120);
+    }
+
+    function updateSoloQuickChips() {
+      const gId = document.getElementById("soloGoalSelect").value;
+      const g = soloGoalsMap[gId];
+      const chipWrap = document.getElementById("soloQuickChips");
+      chipWrap.innerHTML = "";
+      if (!g) return;
+
+      const plan = Math.max(1000, Number(g.nominalRencana) || 10000);
+      const collected = getSoloGoalCollected(gId);
+      const sisa = Math.max(0, (Number(g.target) || 0) - collected);
+
+      const candidates = [plan];
+      if (sisa > 0 && sisa !== plan) candidates.push(sisa);
+
+      candidates.forEach((val) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-chip-btn";
+        btn.textContent = val.toLocaleString("id-ID");
+        btn.onclick = () => {
+          document.getElementById("soloNominalInput").value = val;
+        };
+        chipWrap.appendChild(btn);
+      });
+    }
+
+    function saveSoloTransaction() {
+      const goalId = document.getElementById("soloGoalSelect").value;
+      const g = soloGoalsMap[goalId];
+      if (!g) {
+        alert("Pilih celengan terlebih dahulu!");
+        return;
+      }
+
+      const rawVal = Number(document.getElementById("soloNominalInput").value);
+      const catatan = document.getElementById("soloNoteInput").value.trim();
+
+      if (!rawVal || rawVal <= 0) {
+        alert("Masukkan nominal yang valid!");
+        return;
+      }
+
+      const absVal = Math.round(rawVal);
+      const currentGoalSaldo = getSoloGoalCollected(goalId);
+
+      if (soloTxType === "tarik" && absVal > currentGoalSaldo) {
+        alert(`Saldo celengan ini tidak cukup. Terkumpul: ${formatRp(currentGoalSaldo)}`);
+        return;
+      }
+
+      const nowTs = Date.now();
+      const earnedCoins = soloTxType === "setor" ? Math.max(1, Math.floor(absVal / 5000)) : 0;
+
+      const payload = {
+        goalId,
+        goalName: g.nama || "Celengan",
+        tipe: soloTxType,
+        jumlah: soloTxType === "tarik" ? -absVal : absVal,
+        catatan: catatan || (soloTxType === "setor" ? "Setoran celengan" : "Penarikan celengan"),
+        timestamp: nowTs
+      };
+
+      const tasks = [soloTxRef.push(payload)];
+      if (earnedCoins > 0) {
+        tasks.push(koinRef.set(currentKoin + earnedCoins));
+      }
+
+      Promise.all(tasks)
+        .then(() => {
+          closeModal("soloTxModal");
+        })
+        .catch((err) => alert("Gagal menyimpan catatan: " + err.message));
+    }
+
+    function deleteSoloTransaction(txId) {
+      if (!txId) return;
+      if (!confirm("Hapus catatan tabungan ini?")) return;
+      soloTxRef.child(txId).remove()
+        .catch((err) => alert("Gagal menghapus catatan: " + err.message));
+    }
+
+    function renderSoloHistoryTab() {
+      if (appMode !== "solo") return;
+      const listEl = document.getElementById("listRiwayat");
+      const countEl = document.getElementById("txCountLabel");
+
+      if (!soloTxList.length) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada transaksi di Celenganku.</div>';
+        countEl.textContent = "0 transaksi";
+        return;
+      }
+
+      const reversed = [...soloTxList].reverse();
+      countEl.textContent = `${reversed.length} transaksi`;
+      listEl.innerHTML = "";
+
+      reversed.forEach((item) => {
+        const isTarik = Number(item.jumlah) < 0;
+        const absVal = Math.abs(Number(item.jumlah) || 0);
+        const goalTitle = (soloGoalsMap[item.goalId] && soloGoalsMap[item.goalId].nama) || item.goalName || "Celengan";
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `
+          <div class="history-main">
+            <div class="history-top">
+              <strong>${escapeHtml(goalTitle)}</strong>
+              <span class="badge ${isTarik ? "badge-tarik" : "badge-setor"}">
+                ${isTarik ? "Kurangi" : "Tambah"}
+              </span>
+            </div>
+            <div class="history-note">${escapeHtml(item.catatan || "-")}</div>
+            <div class="history-time">${escapeHtml(formatTanggalJamRealTime(item.timestamp))}</div>
+          </div>
+          <div class="history-right">
+            <div class="history-amount ${isTarik ? "val-tarik" : "val-setor"}">
+              ${isTarik ? "-" : "+"}${formatRp(absVal)}
+            </div>
+            <button type="button" class="del-btn" onclick="deleteSoloTransaction('${item.id}')" title="Hapus">🗑</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    /* =========================== */
+    /* SHOP LOGIC                  */
+    /* =========================== */
     function switchShopCategory(cat) {
       const isBorder = cat === "border";
       document.getElementById("tabShopBorder").classList.toggle("active", isBorder);
@@ -1747,6 +3003,9 @@
       cosRef.set(nextCos).catch((err) => alert("Gagal memasang item: " + err.message));
     }
 
+    /* =========================== */
+    /* DATE & HELPER FUNCTIONS     */
+    /* =========================== */
     function formatRp(num) {
       const n = Number(num) || 0;
       return "Rp" + Math.abs(n).toLocaleString("id-ID");
@@ -1792,6 +3051,9 @@
         label.charAt(0).toUpperCase() + label.slice(1);
     }
 
+    /* =========================== */
+    /* TOGETHER MODE LOGIC         */
+    /* =========================== */
     function hitungStreakStrictHarian(dailyByPersonMap, targetHarian) {
       const todayKey = getDayKey(Date.now());
 
@@ -1803,7 +3065,6 @@
           partnerTodayDone: false,
           rafkaTodayPct: 0,
           partnerTodayPct: 0,
-          totalHariTerpenuhi: 0,
           statusLabel: "Atur target harian per orang dulu"
         };
       }
@@ -1812,18 +3073,11 @@
       const rafkaMap = dailyByPersonMap.rafka || {};
       const partnerMap = dailyByPersonMap.partner || {};
 
-      const allDays = new Set([...Object.keys(rafkaMap), ...Object.keys(partnerMap)]);
-      let totalHariTerpenuhi = 0;
-
       const isDayQualified = (dKey) => {
         const rSetor = Number(rafkaMap[dKey] || 0);
         const pSetor = Number(partnerMap[dKey] || 0);
         return rSetor >= targetPerOrang && pSetor >= targetPerOrang;
       };
-
-      allDays.forEach((dKey) => {
-        if (isDayQualified(dKey)) totalHariTerpenuhi += 1;
-      });
 
       const rafkaTodaySetor = Number(rafkaMap[todayKey] || 0);
       const partnerTodaySetor = Number(partnerMap[todayKey] || 0);
@@ -1863,7 +3117,6 @@
         partnerTodayDone,
         rafkaTodayPct,
         partnerTodayPct,
-        totalHariTerpenuhi,
         statusLabel
       };
     }
@@ -1913,9 +3166,6 @@
 
       chipPartner.textContent = `${pName}: ${streakInfo.partnerTodayPct}%`;
       chipPartner.className = `ready-chip ${streakInfo.partnerTodayDone ? "ok" : "wait"}`;
-
-      document.getElementById("chartStreakAktif").textContent = `${streakInfo.streakDays} hari`;
-      document.getElementById("chartHariTerpenuhi").textContent = `${streakInfo.totalHariTerpenuhi} hari`;
     }
 
     function renderGaugeAndStats(stats) {
@@ -1985,12 +3235,6 @@
       document.getElementById("tarikRafka").textContent = `-${formatRp(rafkaTarik)}`;
       document.getElementById("setorPartner").textContent = formatRp(partnerSetor);
       document.getElementById("tarikPartner").textContent = `-${formatRp(partnerTarik)}`;
-
-      document.getElementById("chartTotalSetor").textContent = formatRp(totalSetor);
-      document.getElementById("chartTotalTarik").textContent = `-${formatRp(totalTarik)}`;
-      document.getElementById("chartTargetHarian").textContent =
-        currentTargetHarian > 0 ? `${formatRp(currentTargetHarian)} / orang / hari` : "Belum diatur";
-      document.getElementById("chartSaldoBersih").textContent = saldoFormatted;
     }
 
     function setTxType(type) {
@@ -2047,7 +3291,8 @@
     }
 
     function switchTab(tabName) {
-      const tabs = ["overview", "transactions", "shop", "charts", "settings"];
+      currentTabName = tabName;
+      const tabs = ["overview", "transactions", "shop", "settings"];
       tabs.forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
         const navBtn = document.getElementById(`nav-${t}`);
@@ -2055,6 +3300,9 @@
       });
       if (tabName === "shop") {
         renderShopItems();
+      } else if (tabName === "transactions") {
+        if (appMode === "solo") renderSoloHistoryTab();
+        else renderTogetherHistoryTab();
       }
     }
 
@@ -2164,6 +3412,7 @@
       }
     }
 
+    let latestTogetherEntries = [];
     let latestStats = {
       totalSetor: 0,
       totalTarik: 0,
@@ -2173,6 +3422,71 @@
       partnerTarik: 0,
       dailyByPersonMap: { rafka: {}, partner: {} }
     };
+
+    function renderTogetherHistoryTab() {
+      if (appMode !== "together") return;
+      const listEl = document.getElementById("listRiwayat");
+      const countEl = document.getElementById("txCountLabel");
+
+      if (!latestTogetherEntries.length) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada transaksi tercatat.</div>';
+        countEl.textContent = "0 transaksi";
+        return;
+      }
+
+      countEl.textContent = `${latestTogetherEntries.length} transaksi`;
+      listEl.innerHTML = "";
+
+      latestTogetherEntries.forEach(([key, item]) => {
+        const rawJumlah = Number(item.jumlah) || 0;
+        const isTarik = item.tipe === "tarik" || rawJumlah < 0;
+        const nominalAbs = Math.abs(Number(item.nominalAbs) || rawJumlah);
+        const penyetor = item.nama || "Rafka";
+        const ts = item.timestamp ? Number(item.timestamp) : null;
+        const labelWaktu = ts ? formatTanggalJamRealTime(ts) : (item.waktu || "");
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `
+          <div class="history-main">
+            <div class="history-top">
+              <strong>${escapeHtml(penyetor)}</strong>
+              <span class="badge ${isTarik ? "badge-tarik" : "badge-setor"}">
+                ${isTarik ? "Tarik" : "Setor"}
+              </span>
+            </div>
+            <div class="history-note">${escapeHtml(item.catatan || "-")}</div>
+            <div class="history-time">${escapeHtml(labelWaktu)}</div>
+          </div>
+          <div class="history-right">
+            <div class="history-amount ${isTarik ? "val-tarik" : "val-setor"}">
+              ${isTarik ? "-" : "+"}${formatRp(nominalAbs)}
+            </div>
+            <button type="button" class="del-btn" onclick="hapusTransaksi('${key}')" title="Hapus">🗑</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    /* =========================== */
+    /* FIREBASE LISTENERS          */
+    /* =========================== */
+    soloGoalsRef.on("value", (snapshot) => {
+      soloGoalsMap = snapshot.val() || {};
+      renderSoloGoals();
+      renderSoloHistoryTab();
+    });
+
+    soloTxRef.on("value", (snapshot) => {
+      const val = snapshot.val();
+      soloTxList = val
+        ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
+        : [];
+      renderSoloStreak();
+      renderSoloGoals();
+      renderSoloHistoryTab();
+    });
 
     koinRef.on("value", (snapshot) => {
       currentKoin = Number(snapshot.val()) || 0;
@@ -2214,9 +3528,6 @@
 
     transaksiRef.on("value", (snapshot) => {
       const data = snapshot.val();
-      const listEl = document.getElementById("listRiwayat");
-      const countEl = document.getElementById("txCountLabel");
-
       let totalSetor = 0;
       let totalTarik = 0;
       let rafkaSetor = 0;
@@ -2226,8 +3537,7 @@
       const dailyByPersonMap = { rafka: {}, partner: {} };
 
       if (!data) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada transaksi tercatat.</div>';
-        countEl.textContent = "0 transaksi";
+        latestTogetherEntries = [];
         latestStats = {
           totalSetor: 0,
           totalTarik: 0,
@@ -2238,21 +3548,20 @@
           dailyByPersonMap: { rafka: {}, partner: {} }
         };
         renderGaugeAndStats(latestStats);
+        renderTogetherHistoryTab();
         return;
       }
 
       const entries = Object.entries(data).reverse();
-      countEl.textContent = `${entries.length} transaksi`;
-      listEl.innerHTML = "";
+      latestTogetherEntries = entries;
 
-      entries.forEach(([key, item]) => {
+      entries.forEach(([, item]) => {
         const rawJumlah = Number(item.jumlah) || 0;
         const isTarik = item.tipe === "tarik" || rawJumlah < 0;
         const nominalAbs = Math.abs(Number(item.nominalAbs) || rawJumlah);
         const penyetor = item.nama || "Rafka";
         const isPartner = penyetor.toLowerCase().includes("partner");
         const ts = item.timestamp ? Number(item.timestamp) : null;
-        const labelWaktu = ts ? formatTanggalJamRealTime(ts) : (item.waktu || "");
 
         if (isTarik) {
           totalTarik += nominalAbs;
@@ -2272,28 +3581,6 @@
             dailyByPersonMap.rafka[dKey] = (dailyByPersonMap.rafka[dKey] || 0) + nominalAbs;
           }
         }
-
-        const row = document.createElement("div");
-        row.className = "history-item";
-        row.innerHTML = `
-          <div class="history-main">
-            <div class="history-top">
-              <strong>${escapeHtml(penyetor)}</strong>
-              <span class="badge ${isTarik ? "badge-tarik" : "badge-setor"}">
-                ${isTarik ? "Tarik" : "Setor"}
-              </span>
-            </div>
-            <div class="history-note">${escapeHtml(item.catatan || "-")}</div>
-            <div class="history-time">${escapeHtml(labelWaktu)}</div>
-          </div>
-          <div class="history-right">
-            <div class="history-amount ${isTarik ? "val-tarik" : "val-setor"}">
-              ${isTarik ? "-" : "+"}${formatRp(nominalAbs)}
-            </div>
-            <button type="button" class="del-btn" onclick="hapusTransaksi('${key}')" title="Hapus">🗑</button>
-          </div>
-        `;
-        listEl.appendChild(row);
       });
 
       latestStats = {
@@ -2307,6 +3594,7 @@
       };
 
       renderGaugeAndStats(latestStats);
+      renderTogetherHistoryTab();
     });
 
     setInterval(() => {
@@ -2314,6 +3602,7 @@
       if (nowDayKey !== activeDayKey) {
         activeDayKey = nowDayKey;
         setMonthHeader();
+        renderSoloStreak();
         renderGaugeAndStats(latestStats);
       }
     }, 30000);
@@ -2330,7 +3619,7 @@
     setMonthHeader();
     renderProfileUI();
     renderShopItems();
-    updateLockStateUI();
+    applyAppModeUI();
   </script>
 </body>
 </html>
