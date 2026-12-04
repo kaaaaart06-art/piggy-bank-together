@@ -20,7 +20,7 @@
       --success: #4ade80;
       --danger: #fb7185;
       --warn: #fbbf24;
-      --nav-bg: rgba(18, 15, 34, 0.94);
+      --nav-bg: rgba(20, 17, 36, 0.92);
     }
 
     * {
@@ -36,7 +36,7 @@
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 104px;
     }
 
     .app-container {
@@ -1283,26 +1283,67 @@
       font-size: 13px;
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
+    /* Floating Pill Bottom Navigation (4 Tabs, No + Button, Draggable Indicator) */
+    .bottom-nav-dock {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: 70px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--card-border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
+      bottom: 12px;
       z-index: 40;
-      max-width: 100%;
+      padding: 0 14px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      max-width: 452px;
+      height: 66px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(18, 16, 28, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .nav-pill-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 4);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .nav-pill-indicator.dragging {
+      transition: none;
+      background: rgba(139, 110, 255, 0.24);
+      border-color: rgba(154, 132, 255, 0.35);
     }
 
     .nav-btn {
+      position: relative;
+      z-index: 2;
+      height: 100%;
       background: transparent;
       border: none;
+      border-radius: 999px;
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
@@ -1312,46 +1353,32 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 2px;
+      padding: 4px 2px;
+      transition: color 0.2s ease, transform 0.16s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
     }
 
     .nav-btn.active {
-      color: var(--text-main);
+      color: #ffffff;
     }
 
-    .nav-btn.active span.nav-ico {
-      color: #b79eff;
+    .nav-btn.active .nav-ico {
+      color: #c4b5fd;
     }
 
     .nav-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .fab-wrap {
       display: flex;
-      justify-content: center;
       align-items: center;
-      transform: translateY(-10px);
+      justify-content: center;
+      line-height: 1;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .fab-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(145deg, #9a7eff, #7352f5);
-      color: #fff;
-      font-size: 26px;
-      font-weight: 500;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 8px 22px var(--accent-glow);
-    }
-
-    .fab-btn:active {
-      transform: scale(0.95);
+    .nav-btn.active .nav-ico {
+      transform: translateY(-1px);
     }
 
     /* Modal Sheet */
@@ -1789,28 +1816,53 @@
     </section>
   </div>
 
-  <!-- Bottom Navigation (5 Columns) -->
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" id="nav-overview" onclick="switchTab('overview')">
-      <span class="nav-ico">⌂</span>
-      <span>Overview</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-transactions" onclick="switchTab('transactions')">
-      <span class="nav-ico">≡</span>
-      <span>History</span>
-    </button>
-    <div class="fab-wrap">
-      <button type="button" class="fab-btn" onclick="handleFabClick()" title="Tambah">+</button>
-    </div>
-    <button type="button" class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
-      <span class="nav-ico">🛍</span>
-      <span>Shop</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
-      <span class="nav-ico">⚙</span>
-      <span>Settings</span>
-    </button>
-  </nav>
+  <!-- Floating Rounded Pill Bottom Navigation (4 Tabs, Draggable Highlight) -->
+  <div class="bottom-nav-dock">
+    <nav class="bottom-nav" id="bottomNav">
+      <div class="nav-pill-indicator" id="navPillIndicator"></div>
+
+      <button type="button" class="nav-btn active" id="nav-overview" data-tab="overview">
+        <span class="nav-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+          </svg>
+        </span>
+        <span>Overview</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-transactions" data-tab="transactions">
+        <span class="nav-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+        </span>
+        <span>History</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-shop" data-tab="shop">
+        <span class="nav-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+        </span>
+        <span>Shop</span>
+      </button>
+
+      <button type="button" class="nav-btn" id="nav-settings" data-tab="settings">
+        <span class="nav-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </span>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
 
   <!-- ================================================= -->
   <!-- MODAL 1: TAMBAH / EDIT CELENGAN SOLO (CELENGANKU) -->
@@ -2167,19 +2219,6 @@
       }
     }
 
-    function handleFabClick() {
-      if (appMode === "solo") {
-        const goalIds = Object.keys(soloGoalsMap);
-        if (!goalIds.length) {
-          openSoloGoalModal();
-        } else {
-          openSoloTxModal("setor");
-        }
-      } else {
-        handleQuickAction("setor");
-      }
-    }
-
     /* =========================== */
     /* COSMETICS & PROFILE         */
     /* =========================== */
@@ -2414,7 +2453,7 @@
         listEl.innerHTML = `<div class="card empty-state">${
           soloFilter === "done"
             ? "Belum ada celengan yang tercapai."
-            : "Belum ada celengan berlangsung. Ketuk tombol + di bawah untuk membuat celengan baru!"
+            : "Belum ada celengan berlangsung. Ketuk tombol di bawah untuk membuat celengan baru!"
         }</div>`;
         return;
       }
@@ -3290,20 +3329,133 @@
       if (e.target.id === id) closeModal(id);
     }
 
+    /* =========================== */
+    /* SLIDING & DRAGGABLE PILL NAV*/
+    /* =========================== */
+    const NAV_TABS = ["overview", "transactions", "shop", "settings"];
+
+    function updateNavPillPosition(index, animate = true) {
+      const indicator = document.getElementById("navPillIndicator");
+      if (!indicator) return;
+      indicator.classList.toggle("dragging", !animate);
+      indicator.style.transform = `translateX(${index * 100}%)`;
+    }
+
     function switchTab(tabName) {
+      const idx = NAV_TABS.indexOf(tabName);
+      if (idx === -1) return;
+
       currentTabName = tabName;
-      const tabs = ["overview", "transactions", "shop", "settings"];
-      tabs.forEach((t) => {
+      updateNavPillPosition(idx, true);
+
+      NAV_TABS.forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
         const navBtn = document.getElementById(`nav-${t}`);
         if (navBtn) navBtn.classList.toggle("active", t === tabName);
       });
+
       if (tabName === "shop") {
         renderShopItems();
       } else if (tabName === "transactions") {
         if (appMode === "solo") renderSoloHistoryTab();
         else renderTogetherHistoryTab();
       }
+    }
+
+    function initDraggableBottomNav() {
+      const navEl = document.getElementById("bottomNav");
+      const indicator = document.getElementById("navPillIndicator");
+      if (!navEl || !indicator) return;
+
+      let isPointerDown = false;
+      let hasDragged = false;
+      let startX = 0;
+      let startOffsetPx = 0;
+
+      const getGeometry = () => {
+        const rect = navEl.getBoundingClientRect();
+        const pad = 6;
+        const innerW = Math.max(1, rect.width - pad * 2);
+        const tabW = innerW / NAV_TABS.length;
+        return { rect, pad, innerW, tabW };
+      };
+
+      const onDown = (clientX) => {
+        isPointerDown = true;
+        hasDragged = false;
+        startX = clientX;
+        const activeIdx = Math.max(0, NAV_TABS.indexOf(currentTabName));
+        const { tabW } = getGeometry();
+        startOffsetPx = activeIdx * tabW;
+      };
+
+      const onMove = (clientX) => {
+        if (!isPointerDown) return;
+        const dx = clientX - startX;
+        if (Math.abs(dx) > 6) {
+          hasDragged = true;
+        }
+        if (!hasDragged) return;
+
+        const { tabW } = getGeometry();
+        const maxOffset = tabW * (NAV_TABS.length - 1);
+        const clampedPx = Math.max(0, Math.min(maxOffset, startOffsetPx + dx));
+
+        indicator.classList.add("dragging");
+        indicator.style.transform = `translateX(${clampedPx}px)`;
+
+        const hoverIdx = Math.max(0, Math.min(NAV_TABS.length - 1, Math.round(clampedPx / tabW)));
+        NAV_TABS.forEach((t, i) => {
+          const btn = document.getElementById(`nav-${t}`);
+          if (btn) btn.classList.toggle("active", i === hoverIdx);
+        });
+      };
+
+      const onUp = (clientX) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        indicator.classList.remove("dragging");
+
+        const { rect, pad, tabW } = getGeometry();
+        if (hasDragged) {
+          const dx = clientX - startX;
+          const maxOffset = tabW * (NAV_TABS.length - 1);
+          const clampedPx = Math.max(0, Math.min(maxOffset, startOffsetPx + dx));
+          const targetIdx = Math.max(0, Math.min(NAV_TABS.length - 1, Math.round(clampedPx / tabW)));
+          switchTab(NAV_TABS[targetIdx]);
+        } else {
+          const relX = clientX - rect.left - pad;
+          const tapIdx = Math.max(0, Math.min(NAV_TABS.length - 1, Math.floor(relX / tabW)));
+          switchTab(NAV_TABS[tapIdx]);
+        }
+      };
+
+      // Touch support (Mobile WebView)
+      navEl.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) onDown(e.touches[0].clientX);
+      }, { passive: true });
+
+      navEl.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+      }, { passive: true });
+
+      navEl.addEventListener("touchend", (e) => {
+        const touch = e.changedTouches && e.changedTouches[0];
+        onUp(touch ? touch.clientX : startX);
+      });
+
+      // Mouse support (Desktop preview)
+      navEl.addEventListener("mousedown", (e) => {
+        onDown(e.clientX);
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (isPointerDown) onMove(e.clientX);
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (isPointerDown) onUp(e.clientX);
+      });
     }
 
     function simpanTransaksi() {
@@ -3620,6 +3772,8 @@
     renderProfileUI();
     renderShopItems();
     applyAppModeUI();
+    initDraggableBottomNav();
+    updateNavPillPosition(0, false);
   </script>
 </body>
 </html>
