@@ -1304,7 +1304,6 @@
       height: 68px;
       padding: 6px;
       border-radius: 999px;
-      /* Efek Liquid Glass: Semi transparan dengan kilauan cahaya halus di atas */
       background: linear-gradient(135deg, rgba(62, 52, 98, 0.65) 0%, rgba(20, 16, 38, 0.82) 100%);
       backdrop-filter: blur(24px) saturate(190%);
       -webkit-backdrop-filter: blur(24px) saturate(190%);
@@ -1327,7 +1326,6 @@
       left: 6px;
       width: calc((100% - 12px) / 4);
       border-radius: 999px;
-      /* Pil indikator mengkilap ala Liquid Glass */
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(139, 110, 255, 0.32) 100%);
       border: 1px solid rgba(255, 255, 255, 0.32);
       box-shadow: 
@@ -2092,6 +2090,17 @@
     // Solo Refs
     const soloGoalsRef = db.ref('tabungan_solo/goals');
     const soloTxRef = db.ref('tabungan_solo/transaksi');
+
+    // --- AUDIO / SOUND EFFECT SETUP ---
+    const transactionAudio = new Audio('cash.mp3');
+    function playCashSound() {
+      try {
+        transactionAudio.currentTime = 0;
+        transactionAudio.play().catch(e => console.log("Audio play blocked by browser:", e));
+      } catch (err) {
+        console.log("Audio error:", err);
+      }
+    }
 
     const PROFILE_KEY = "piggy_bank_user_profile_v1";
     const MODE_KEY = "piggy_bank_app_mode_v1";
@@ -2890,6 +2899,7 @@
 
       Promise.all(tasks)
         .then(() => {
+          playCashSound(); // <--- PUTAR EFEK SUARA DI SINI
           closeModal("soloTxModal");
         })
         .catch((err) => alert("Gagal menyimpan catatan: " + err.message));
@@ -3507,6 +3517,7 @@
 
       Promise.all(tasks)
         .then(() => {
+          playCashSound(); // <--- PUTAR EFEK SUARA DI SINI
           document.getElementById("nominal").value = "";
           document.getElementById("catatan").value = "";
           closeModal("txModal");
