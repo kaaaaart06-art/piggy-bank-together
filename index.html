@@ -2899,7 +2899,7 @@
 
       Promise.all(tasks)
         .then(() => {
-          playCashSound(); // <--- PUTAR EFEK SUARA DI SINI
+          playCashSound();
           closeModal("soloTxModal");
         })
         .catch((err) => alert("Gagal menyimpan catatan: " + err.message));
@@ -3517,7 +3517,7 @@
 
       Promise.all(tasks)
         .then(() => {
-          playCashSound(); // <--- PUTAR EFEK SUARA DI SINI
+          playCashSound();
           document.getElementById("nominal").value = "";
           document.getElementById("catatan").value = "";
           closeModal("txModal");
